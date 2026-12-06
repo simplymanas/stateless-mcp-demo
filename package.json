@@ -1,0 +1,33 @@
+{
+  "name": "stateless-mcp-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runnable demo for stateless MCP (spec 2026-07-28): MRTR across two instances behind a round-robin load balancer, tested with mcp-master-tester, plus a UTCP example.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manas Dash (https://github.com/simplymanas)",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "concurrently -n A,B,LB -c blue,magenta,gray \"tsx --env-file=env/a.env src/mcp/server.ts\" \"tsx --env-file=env/b.env src/mcp/server.ts\" \"tsx src/mcp/lb.ts\"",
+    "server": "tsx src/mcp/server.ts",
+    "demo:mrtr": "bash scripts/mrtr.sh",
+    "test:mcp": "npx -y mcp-master-tester@1 spec --url http://127.0.0.1:3000/mcp && npx -y mcp-master-tester@1 lint --url http://127.0.0.1:3000/mcp && npx -y mcp-master-tester@1 smoke --url http://127.0.0.1:3000/mcp",
+    "tester": "npx -y mcp-master-tester@1",
+    "utcp:api": "tsx src/utcp/rest-api.ts",
+    "utcp:agent": "tsx src/utcp/agent.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@utcp/http": "1.1.14",
+    "@utcp/sdk": "1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

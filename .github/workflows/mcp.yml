@@ -1,0 +1,35 @@
+name: MCP server checks
+on: [push, pull_request]
+
+jobs:
+  mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+
+      # Two instances behind a round-robin load balancer on :3000
+      - run: npm start > servers.log 2>&1 & sleep 5
+
+      - name: MRTR across instances (curl)
+        run: npm run demo:mrtr
+
+      - name: Spec, lint and smoke checks
+        uses: simplymanas/mcp-master-tester@v1
+        with:
+          url: http://127.0.0.1:3000/mcp
+          checks: spec, lint, smoke
+
+      - name: UTCP example
+        run: |
+          npm run utcp:api > utcp.log 2>&1 & sleep 3
+          npm run utcp:agent
+
+      - name: Server logs
+        if: always()
+        run: cat servers.log
