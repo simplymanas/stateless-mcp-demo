@@ -2,7 +2,7 @@
 
 [![MCP server checks](https://github.com/simplymanas/stateless-mcp-demo/actions/workflows/mcp.yml/badge.svg)](https://github.com/simplymanas/stateless-mcp-demo/actions/workflows/mcp.yml)
 
-Runnable companion code for the dev.to article **"Stateless MCP: How the 2026-07-28 Spec Changes the Way Agents Call Tools (and Where UTCP Fits)"**.
+Runnable companion code for the  article **"Stateless MCP: How the 2026-07-28 Spec Changes the Way Agents Call Tools (and Where UTCP Fits)"**.
 
 It runs one MCP tool call across **two server instances behind a plain round-robin load balancer**. Instance A asks the user a question, instance B finishes the job, and there are no sessions and no shared storage. That's what the MCP spec of 2026-07-28 makes possible.
 
